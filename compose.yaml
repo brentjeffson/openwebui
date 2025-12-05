@@ -1,0 +1,31 @@
+services:
+  openwebui:
+    image: ghcr.io/open-webui/open-webui:main
+    restart: always
+    ports:
+      - 3000:8080
+    environment:
+      - WEBUI_SECRET_KEY=${WEBUI_SECRET_KEY}
+      - GLOBAL_LOG_LEVEL="DEBUG"
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities:
+    #             - gpu
+            # - capabilities: ["gpu"]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - openwebui_open-webui:/app/backend/data
+    networks:
+      - net
+
+networks:
+  net:
+volumes:
+  openwebui_open-webui:
+    external: true
